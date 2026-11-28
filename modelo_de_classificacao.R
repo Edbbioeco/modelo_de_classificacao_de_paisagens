@@ -289,7 +289,7 @@ valores
 
 ac <- blockCV::cv_spatial_autocor(r = rasters |>
                                     terra::project("EPSG:31985"),
-                                  num_sample = 5000)
+                                  num_sample = 1000)
 
 ac
 
