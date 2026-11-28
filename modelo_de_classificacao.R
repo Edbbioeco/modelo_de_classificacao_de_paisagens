@@ -14,6 +14,8 @@ library(terra)
 
 library(tidyterra)
 
+library(rgee)
+
 library(blockCV)
 
 library(ranger)
