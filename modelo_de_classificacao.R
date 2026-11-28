@@ -510,10 +510,33 @@ mapa_var_sd <- ggplot() +
 
 mapa_var_sd
 
+mapa_var_uso <-ggplot() +
+  tidyterra::geom_spatraster(data = rasters[[10]]) +
+  scale_fill_viridis_c(na.value = "transparent",
+                       guide = guide_colourbar(
+                         title = "Green sd",
+                         title.vjust = 0.5,
+                         barheight = 20,
+                         barwidth = 2.5,
+                         frame.colour = "black")) +
+  geom_sf(data = rmr_trart, color = "black", fill = "transparent", linewidth = 1) +
+  facet_wrap(~lyr) +
+  labs(title = "Green SD") +
+  theme_classic() +
+  theme(axis.text = element_text(color = "black", size = 20),
+        legend.text = element_text(color = "black", size = 20),
+        legend.title = element_text(color = "black", size = 20),
+        plot.title = element_text(color = "black", size = 30, hjust = 0.5),
+        strip.text = element_text(color = "black", size = 20),
+        strip.background = element_rect(color = "black", fill = "gray"),
+        axis.line = element_line(color = "black", linewidth = 1))
+
+mapa_var_uso
+
 mapas_vars <- ls(pattern = "^mapa_var") |>
   mget(envir = globalenv()) |>
   patchwork::wrap_plots() +
-  patchwork::plot_layout(ncol = 2) +
+  patchwork::plot_layout(nrow = 2) +
   patchwork::plot_annotation(title = "Preditores",
                              theme = theme(plot.title = element_text(color = "black",
                                                                      size = 30,
