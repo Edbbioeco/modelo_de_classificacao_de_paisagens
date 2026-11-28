@@ -256,6 +256,12 @@ uso_cobertura <- terra::rast(arquivo) |>
   terra::mask(rmr_trart) |>
   terra::toMemory()
 
+### Visualizar ----
+
+ggplot() +
+  tidyterra::geom_spatraster(data = uso_cobertura) +
+  scale_fill_viridis_c(na.value = "transparent")
+
 # Random forest ----
 
 ## Extrair os dados ----
