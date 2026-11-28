@@ -221,6 +221,13 @@ ggplot() +
                        na.value = "transparent") +
   facet_wrap(~lyr)
 
+## Raster de uso e cobertura do solo ----
+
+### Iniciarn Google Earth Enginne ----
+
+rgee::ee_Initialize(project = Sys.getenv("gee_id"),
+                    drive = TRUE)
+
 # Random forest ----
 
 ## Extrair os dados ----
