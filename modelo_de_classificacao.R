@@ -228,6 +228,34 @@ ggplot() +
 rgee::ee_Initialize(project = Sys.getenv("gee_id"),
                     drive = TRUE)
 
+### Baixar ----
+
+url <- ee$ImageCollection("projects/mapbiomas-public/assets/brazil/lulc/v1")$
+  filter(ee$Filter$eq("collection_id", 11))$
+  filter(ee$Filter$eq("year", 2025))$
+  first()$
+  select("classification")$
+  getDownloadURL(
+    list(
+      region = rmr_trart |>
+        sf::st_as_sf() |>
+        sf::st_transform(4326) |>
+        rgee::sf_as_ee() |>
+        (\(x) x$geometry())(),
+      scale = 30,
+      crs = "EPSG:4326",
+      format = "GEO_TIFF"
+    )
+  )
+
+arquivo <- tempfile(fileext = ".tif")
+
+download.file(url, arquivo, mode = "wb", quiet = TRUE)
+
+uso_cobertura <- terra::rast(arquivo) |>
+  terra::mask(rmr_trart) |>
+  terra::toMemory()
+
 # Random forest ----
 
 ## Extrair os dados ----
