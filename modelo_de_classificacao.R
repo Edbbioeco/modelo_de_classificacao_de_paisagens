@@ -262,6 +262,17 @@ ggplot() +
   tidyterra::geom_spatraster(data = uso_cobertura) +
   scale_fill_viridis_c(na.value = "transparent")
 
+### Unir aos demais rasters ----
+
+rasters <- c(rasters,
+             uso_cobertura |>
+               terra::resample(rasters, method = "near") |>
+               tidyterra::rename("uso_cobertura" = 1))
+
+rasters
+
+rasters |> terra::names()
+
 # Random forest ----
 
 ## Extrair os dados ----
